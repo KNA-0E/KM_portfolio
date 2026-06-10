@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Koena Mathibeli</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Cousine:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav id="main-nav"></nav>
+  <main>
+    <section id="projects-header">
+      <h1>PROJECTS.</h1>
+      <p>A selection of work across illustration, game design, UI/UX, 3D, and comic art.</p>
+    </section>
+    <section id="filter-bar">
+      <ul class="filter-list">
+        <li><button class="filter-btn active" data-filter="all">All</button></li>
+        <li><button class="filter-btn" data-filter="illustration">Illustration</button></li>
+        <li><button class="filter-btn" data-filter="3d">3D Design</button></li>
+        <li><button class="filter-btn" data-filter="game-design">Game Design</button></li>
+        <li><button class="filter-btn" data-filter="ui-ux">UI/UX</button></li>
+        <li><button class="filter-btn" data-filter="comic-art">Comic Art</button></li>
+      </ul>
+    </section>
+    <section id="projects-grid">
+      <div class="project-grid">
+        <article class="project-card" data-category="illustration">
+          <img src="assets/images/diamondhead.png" alt="Project 1 — illustration">
+          <div class="card-info">
+            <span class="category-label">Illustration</span>
+            <h3>DIAMONDHEAD MKII</h3>
+          </div>
+        </article>
+        <article class="project-card" data-category="game-design">
+          <img src="assets/images/title.png" alt="Project 2 — game design">
+          <div class="card-info">
+            <span class="category-label">Game Design</span>
+            <h3>SUBJECT X 3D GAME</h3>
+          </div>
+        </article>
+        <article class="project-card" data-category="ui-ux">
+          <img src="assets/images/ui.png" alt="Project 3 — UI/UX">
+          <div class="card-info">
+            <span class="category-label">UI/UX</span>
+            <h3>MOCK-UP</h3>
+          </div>
+        </article>
+        <article class="project-card" data-category="3d">
+          <img src="assets/images/omnitrix.png" alt="Project 4 — 3D design">
+          <div class="card-info">
+            <span class="category-label">3D Design</span>
+            <h3>OMNITRIX MODEL</h3>
+          </div>
+        </article>
+        <article class="project-card" data-category="comic-art">
+          <img src="assets/images/comic.jpeg" alt="Project 5 — comic art">
+          <div class="card-info">
+            <span class="category-label">Comic Art</span>
+            <h3>CONCEPT COMIC</h3>
+          </div>
+        </article>
+        <article class="project-card" data-category="illustration">
+          <img src="assets/images/negative durden.png" alt="Project 6 — illustration">
+          <div class="card-info">
+            <span class="category-label">Illustration</span>
+            <h3>DURDEN</h3>
+          </div>
+      </div>
+    </section>
+    <div id="project-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-overlay"></div>
+      <div class="modal-content">
+        <button class="modal-close" aria-label="Close modal">&times;</button>
+        <img id="modal-img" src="" alt="">
+        <div class="modal-body">
+          <span id="modal-category" class="category-label"></span>
+          <h2 id="modal-title"></h2>
+          <p id="modal-description"></p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer><p>© 2026 Koena Mathibeli</p></footer>
+  <script src="js/navigation.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

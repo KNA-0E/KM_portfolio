@@ -1,0 +1,678 @@
+/* ============================================
+   CSS CUSTOM PROPERTIES (Design System)
+   Your entire colour palette + fonts in one place.
+   Change a value here and it updates everywhere.
+   ============================================ */
+
+:root {
+  --colour-bg: #1C1C1C;
+  --colour-surface: #2a2a2a;
+  --colour-primary: #C6C6C6;
+  --colour-accent: #329C49;
+  --colour-white: #ffffff;
+
+  --font-heading: 'Bungee', sans-serif;
+  --font-body: 'Cousine', monospace;
+
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 8rem;
+
+  --transition: 0.3s ease;
+}
+
+/* ============================================
+   RESET & BASE
+   Removes browser default styling so we
+   start from a clean slate on all browsers.
+   ============================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--colour-bg);
+  color: var(--colour-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--colour-accent);
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  color: var(--colour-white);
+  line-height: 1.1;
+}
+
+h1 { font-size: clamp(3rem, 8vw, 7rem); }
+h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
+h3 { font-size: clamp(1rem, 2vw, 1.4rem); }
+
+/* ============================================
+   NAVIGATION (injected by JS)
+   ============================================ */
+
+#main-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background-color: var(--colour-bg);
+  border-bottom: 1px solid var(--colour-surface);
+  padding: var(--spacing-sm) var(--spacing-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* These styles target elements the JS will create inside #main-nav */
+#main-nav .nav-logo {
+  font-family: var(--font-heading);
+  color: var(--colour-accent);
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+}
+
+#main-nav .nav-links {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+#main-nav .nav-links a {
+  font-family: var(--font-body);
+  color: var(--colour-primary);
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color var(--transition);
+}
+
+#main-nav .nav-links a:hover,
+#main-nav .nav-links a.active {
+  color: var(--colour-accent);
+}
+
+/* Hamburger menu (hidden on desktop) */
+#main-nav .nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+#main-nav .nav-toggle span {
+  display: block;
+  width: 25px;
+  height: 2px;
+  background-color: var(--colour-primary);
+  transition: var(--transition);
+}
+
+/* ============================================
+   LAYOUT UTILITY
+   ============================================ */
+
+main {
+  padding-top: 70px; /* offset for fixed nav */
+}
+
+section {
+  padding: var(--spacing-lg) var(--spacing-md);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   BUTTON
+   ============================================ */
+
+.btn {
+  display: inline-block;
+  background-color: var(--colour-accent);
+  color: var(--colour-white);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 0.75rem 2rem;
+  margin-top: var(--spacing-md);
+  border: 2px solid var(--colour-accent);
+  transition: background-color var(--transition), color var(--transition);
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: transparent;
+  color: var(--colour-accent);
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+
+#hero {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-bottom: 1px solid var(--colour-surface);
+}
+
+.tagline {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  color: var(--colour-primary);
+  margin-top: var(--spacing-sm);
+}
+
+.hero-sub {
+  color: var(--colour-accent);
+  font-size: 0.9rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+}
+
+/* ============================================
+   PROJECT GRID & CARDS
+   ============================================ */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+}
+
+.project-card {
+  background-color: var(--colour-surface);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.project-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform var(--transition);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(50, 156, 73, 0.2);
+}
+
+.project-card:hover img {
+  transform: scale(1.03);
+}
+
+.card-info {
+  padding: var(--spacing-sm);
+}
+
+.category-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--colour-accent);
+}
+
+.card-info h3 {
+  margin-top: 0.25rem;
+  color: var(--colour-white);
+}
+
+/* ============================================
+   SKILLS PREVIEW
+   ============================================ */
+
+#skills-preview {
+  border-top: 1px solid var(--colour-surface);
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+
+.skills-list li {
+  border: 1px solid var(--colour-accent);
+  color: var(--colour-accent);
+  padding: 0.5rem 1.25rem;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+footer {
+  border-top: 1px solid var(--colour-surface);
+  padding: var(--spacing-md);
+  text-align: center;
+  font-size: 0.8rem;
+  color: #555;
+}
+
+/* ============================================
+   RESPONSIVE — MOBILE
+   ============================================ */
+
+@media (max-width: 768px) {
+
+  #main-nav .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--colour-bg);
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--colour-surface);
+  }
+
+  #main-nav .nav-links.open {
+    display: flex;
+  }
+
+  #main-nav .nav-toggle {
+    display: flex;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+} 
+
+/* ============================================
+   PROJECTS PAGE
+   ============================================ */
+
+#projects-header {
+  border-bottom: 1px solid var(--colour-surface);
+  padding-bottom: var(--spacing-md);
+}
+
+#projects-header p {
+  margin-top: var(--spacing-sm);
+  color: var(--colour-primary);
+  max-width: 600px;
+}
+
+/* Filter buttons */
+#filter-bar {
+  padding-top: var(--spacing-md);
+  padding-bottom: 0;
+}
+
+.filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.filter-btn {
+  background: none;
+  border: 1px solid var(--colour-primary);
+  color: var(--colour-primary);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 0.5rem 1.25rem;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: var(--colour-accent);
+  border-color: var(--colour-accent);
+  color: var(--colour-white);
+}
+
+/* Hidden utility class — used by JS to show/hide things */
+.hidden {
+  display: none !important;
+}
+
+/* ============================================
+   MODAL
+   ============================================ */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+}
+
+.modal-content {
+  position: relative;
+  z-index: 201;
+  background-color: var(--colour-surface);
+  max-width: 750px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-content img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+}
+
+.modal-body {
+  padding: var(--spacing-md);
+}
+
+.modal-body h2 {
+  margin-top: 0.5rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.modal-body p {
+  line-height: 1.8;
+}
+
+.modal-close {
+  position: absolute;
+  top: var(--spacing-sm);
+  right: var(--spacing-sm);
+  background: var(--colour-accent);
+  border: none;
+  color: var(--colour-white);
+  font-size: 1.5rem;
+  width: 2rem;
+  height: 2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 202;
+  line-height: 1;
+}
+
+/* ============================================
+   ABOUT PAGE
+   ============================================ */
+
+#about-header {
+  border-bottom: 1px solid var(--colour-surface);
+  padding-bottom: var(--spacing-md);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--spacing-lg);
+  align-items: start;
+}
+
+.about-image img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  margin-bottom: var(--spacing-md);
+}
+
+.about-block {
+  margin-bottom: var(--spacing-lg);
+}
+
+.about-block h2 {
+  margin-bottom: var(--spacing-sm);
+  border-bottom: 1px solid var(--colour-accent);
+  padding-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.about-block p {
+  margin-bottom: var(--spacing-sm);
+  max-width: 600px;
+  line-height: 1.8;
+}
+
+/* Timeline */
+#timeline {
+  border-top: 1px solid var(--colour-surface);
+}
+
+#timeline h2 {
+  margin-bottom: var(--spacing-md);
+}
+
+.timeline {
+  position: relative;
+  padding-left: var(--spacing-lg);
+}
+
+/* The vertical line running down the left */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--colour-accent);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: var(--spacing-md);
+}
+
+/* The dot on the timeline line */
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--spacing-lg) - 4px);
+  top: 0.4rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--colour-accent);
+}
+
+.timeline-year {
+  font-family: var(--font-heading);
+  color: var(--colour-accent);
+  font-size: 1rem;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.timeline-content h3 {
+  margin-bottom: 0.25rem;
+}
+
+.timeline-content p {
+  color: var(--colour-primary);
+  line-height: 1.7;
+}
+
+/* ============================================
+   CONTACT PAGE
+   ============================================ */
+
+#contact-header {
+  border-bottom: 1px solid var(--colour-surface);
+  padding-bottom: var(--spacing-md);
+}
+
+#contact-header p {
+  margin-top: var(--spacing-sm);
+  color: var(--colour-primary);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: var(--spacing-lg);
+  align-items: start;
+}
+
+/* Form */
+.contact-form-wrap h2 {
+  margin-bottom: var(--spacing-md);
+}
+
+.form-group {
+  margin-bottom: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--colour-accent);
+}
+
+.form-group input,
+.form-group textarea {
+  background-color: var(--colour-surface);
+  border: 1px solid #333;
+  color: var(--colour-white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.75rem;
+  width: 100%;
+  transition: border-color var(--transition);
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--colour-accent);
+}
+
+/* Error messages shown by JS */
+.field-error {
+  color: #e05555;
+  font-size: 0.8rem;
+  min-height: 1rem;
+}
+
+.form-success {
+  margin-top: var(--spacing-sm);
+  color: var(--colour-accent);
+  font-size: 0.9rem;
+}
+
+/* Contact info panel */
+.contact-info h2 {
+  margin-bottom: var(--spacing-md);
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.contact-details p {
+  line-height: 1.8;
+}
+
+.detail-label {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--colour-accent);
+}
+
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.social-link {
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--colour-primary);
+  border-bottom: 1px solid #333;
+  padding-bottom: 0.75rem;
+  transition: color var(--transition);
+}
+
+.social-link:hover {
+  color: var(--colour-accent);
+}
+
+/* ============================================
+   RESPONSIVE — additional mobile rules
+   ============================================ */
+
+@media (max-width: 768px) {
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline {
+    padding-left: var(--spacing-md);
+  }
+
+  .timeline-item::before {
+    left: calc(-1 * var(--spacing-md) - 4px);
+  }
+
+  .modal-content img {
+    height: 220px;
+  }
+}
